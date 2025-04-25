@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { HeaderComponent } from "./ui/header";
+import { FooterComponent } from "./ui/footer";
 import { SignInButton } from "./ui/sign-in-button";
 
 export const LandingPageComponent = () => {
@@ -12,6 +13,7 @@ export const LandingPageComponent = () => {
                     <p>The restaurant staff training app.</p>
                     <SignInButton/>
                 </LandingPage>
+                <FooterComponent/>
             </PageContainer>
         </>
     )
@@ -19,7 +21,7 @@ export const LandingPageComponent = () => {
 
 // Styled Components
 const LandingPage = styled.div`
-    height: 90vh;
+    height: 86vh;
     width: 100%;
     
     display: flex;

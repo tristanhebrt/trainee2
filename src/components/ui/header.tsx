@@ -15,16 +15,16 @@ export function HeaderComponent() {
 
 // Styled Components
 const Header = styled.header`
-    height: 10vh;
+    height: 7vh;
     width: 100%;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.25rem 1rem 0.25rem 1rem;
-    border-bottom: 2px solid var(--accent);
+    padding: 0 1.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--accent);
 
-    background-color: var(--header-background);
+    background-color: var(--solid-background);
 
     h1 {
         font-size: 1.25rem;

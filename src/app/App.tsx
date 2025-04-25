@@ -1,9 +1,11 @@
 import { LandingPageComponent } from "../components/landing-page"
+import { DashboardComponent } from "../components/dashboard"
 
 function App() {
   return (
     <>
-      <LandingPageComponent />
+      < LandingPageComponent />
+      < DashboardComponent />
     </>
   )
 }
