@@ -16,7 +16,7 @@ export function SidebarComponent() {
 // Styled Components
 const Sidebar = styled.aside`
     height: 100%;
-    width: 20vw;
+    width: auto;
 
     display: flex;
     flex-direction: column;

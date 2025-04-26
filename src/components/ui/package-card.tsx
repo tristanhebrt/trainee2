@@ -2,18 +2,12 @@ import styled from 'styled-components';
 
 export function PackageCard({
     name = "Unknown Package",
-    description = "No description provided.",
     updated = "0.0.1",
-    author = "Anonymous",
-    owner = "MIT"
 }) {
     return (
         <CardContainer>
             <h2>{name}</h2>
-            <p>{description}</p>
-            <p>Last Updated: {updated}</p>
-            <p>Author: {author}</p>
-            <p>Owner: {owner}</p>
+            <p>Package code: {updated}</p>
             <button>View Package</button>
         </CardContainer>
     );
@@ -29,13 +23,13 @@ const CardContainer = styled.div`
     justify-content: center;
     align-items: flex-start;
     text-align: left;
+    
     margin: 1rem;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border: 1px solid var(--accent);
     
     background-color: var(--solid-background);
-    color: var(--primary-text);
+    padding: 1rem 2rem 1rem 2rem;color: var(--primary-text);
 
     h2 {
         font-size: 1.5rem;
@@ -48,13 +42,20 @@ const CardContainer = styled.div`
     }
 
     button {
-        margin-top: 1rem;
+        width: auto;
         padding: 0.5rem 1rem;
-        border-radius: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: bold;
-        cursor: pointer;
+        margin-top: 1rem;
+        border: none;
+        border-radius: 3px;
         background-color: var(--accent);
-        color: var(--foreground);
+        color: var(--solid-background);
+        font-size: 0.75rem;
+        font-weight: 300;
+        cursor: pointer;
+        transition: background-color 0.3s;
+
+        &:hover {
+            background-color: var(--accent-hover);
+        }
     }
 `;

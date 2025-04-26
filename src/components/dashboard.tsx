@@ -1,9 +1,13 @@
+import { useState } from "react"; // ← Add this at the top
 import styled from "styled-components";
 import { HeaderComponent } from "./ui/header";
 import { SidebarComponent } from "./ui/sidebar";
-import { PackageCard } from "./ui/package-card";
+import { ImportPackagesSection } from "./ui/import-packages-section";
+import { MyPackagesSection } from "./ui/my-packages-section";
 
 export const DashboardComponent = () => {
+    const [activeTab, setActiveTab] = useState("my-packages"); // ← state for active section
+
     return (
         <>
             <PageContainer>
@@ -14,17 +18,36 @@ export const DashboardComponent = () => {
                         <Head>
                             <h1>Dashboard</h1>
                             <p>View and manage your imported packages</p>
+                            <ButtonGroup>
+                                <button
+                                    className={activeTab === "my-packages" ? "active" : ""}
+                                    onClick={() => setActiveTab("my-packages")}
+                                >
+                                    My Packages
+                                </button>
+                                <button
+                                    className={activeTab === "import-packages" ? "active" : ""}
+                                    onClick={() => setActiveTab("import-packages")}
+                                >
+                                    Import Packages
+                                </button>
+                            </ButtonGroup>
                         </Head>
-                        <Packages>
-                            <PackageCard/>
-                            <PackageCard/>
-                        </Packages>
+
+                        {activeTab === "my-packages" && (
+                            <MyPackagesSection/>
+                        )}
+
+                        {activeTab === "import-packages" && (
+                            <ImportPackagesSection/>
+                        )}
                     </MainContent>
                 </Dashboard>
             </PageContainer>
         </>
-    )
-}
+    );
+};
+
 
 // Styled Components
 const PageContainer = styled.header`
@@ -53,11 +76,11 @@ const Dashboard = styled.section`
 `
 const MainContent = styled.main`
     height: 100%;
-    width: 80vw;
+    width: 100%;
     
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: top;
     align-items: center;
     text-align: center;
     margin: 0;
@@ -93,15 +116,29 @@ const Head = styled.header`
 
 `
 
-const Packages = styled.div`
-    width: 100%;
-    height: 80vh;
-    
+const ButtonGroup = styled.div`
+    margin-top: 1rem;
     display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: flex-start;
-    text-align: left;
-    margin: 0;
-    padding: 0;
-`
+    gap: 1rem;
+
+    button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 3px;
+        background-color: transparent;
+        color: var(--secondary-text);
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: background-color 0.3s;
+
+        &:hover {
+            background-color: var(--accent-hover);
+        }
+    }
+
+    button.active {
+        background-color: var(--solid-background);
+        color: var(--primary-text);
+    }
+`;
