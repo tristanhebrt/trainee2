@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styled from "styled-components";
 import { ManualCreationSection } from "./manual-creation";
+import { ImportFileComponent } from "./import-file";
 
 export function CreatePackageSection() {
     const [activeTab, setActiveTab] = useState("manual-creation"); // ← state for active section
@@ -30,7 +31,7 @@ export function CreatePackageSection() {
             )}
 
             {activeTab === "import-file" && (
-                <ManualCreationSection/>
+                <ImportFileComponent/>
             )}
         </MainContent>
     )

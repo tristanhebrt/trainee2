@@ -20,3 +20,10 @@ export interface Item {
     description?: string;
     details?: any;
   }
+
+export interface List {
+    listName: string;
+    listType: 'beer' | 'wine' | 'cocktail' | 'food';
+    listCode: string;
+    items: Item[];
+  }
