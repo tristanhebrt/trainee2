@@ -63,10 +63,11 @@ const PageContainer = styled.header`
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+  background-attachment: fixed;
 `
 
 const Dashboard = styled.section`
-    height: 93vh;
+    height: auto;
     width: 100%;
     
     display: flex;
@@ -79,7 +80,7 @@ const Dashboard = styled.section`
 
 `
 const MainContent = styled.main`
-    height: 100%;
+    min-height: 93vh;
     width: 100%;
     
     display: flex;

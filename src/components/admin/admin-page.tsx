@@ -2,10 +2,12 @@ import { useState } from "react";
 import styled from "styled-components";
 import { HeaderComponent } from "../ui/header";
 import { SidebarComponent } from "../ui/sidebar";
-import { SearchBarComponent } from "../ui/search-bar";
 import { RefreshButtonComponent } from "../ui/refresh-button";
+import { CreatePackageSection } from "./create-package-section";
+import { ManageUsersSection } from "./manage-users-section";
 
 export const AdminPageComponent = () => {
+    const [activeTab, setActiveTab] = useState("create-package"); // ← state for active section
     
     return (
         <>
@@ -15,8 +17,31 @@ export const AdminPageComponent = () => {
                     <SidebarComponent/>
                     <MainContent>
                         <Head>
-                            <h1>Dashboard</h1>
+                            <h1>Admin Panel</h1>
+                            <p>Manage packages and users</p>                   
+                            <ButtonGroup>
+                                <TabButton
+                                    className={activeTab === "create-package" ? "active" : ""}
+                                    onClick={() => setActiveTab("create-package")}
+                                >
+                                    Create Package
+                                </TabButton>
+                                <TabButton
+                                    className={activeTab === "manage-users" ? "active" : ""}
+                                    onClick={() => setActiveTab("manage-users")}
+                                >
+                                    User Permissions
+                                </TabButton>
+                                <RefreshButtonComponent/>
+                            </ButtonGroup>
                         </Head>
+                        {activeTab === "create-package" && (
+                            <CreatePackageSection/>
+                        )}
+
+                        {activeTab === "manage-users" && (
+                            <ManageUsersSection/>
+                        )}
                     </MainContent>
                 </Dashboard>
             </PageContainer>
@@ -28,17 +53,18 @@ export const AdminPageComponent = () => {
 // Styled Components
 const PageContainer = styled.header`
   width: 100%;
-  height: 100%;
+  height: auto;
   
   background-color: var(--solid-background);
   background-image: url('/assets/cocktail-bar-bg.jpg');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+  background-attachment: fixed;
 `
 
 const Dashboard = styled.section`
-    height: 93vh;
+    min-height: 93vh;
     width: 100%;
     
     display: flex;
@@ -51,7 +77,7 @@ const Dashboard = styled.section`
 
 `
 const MainContent = styled.main`
-    height: 100%;
+    height: auto;
     width: 100%;
     
     display: flex;

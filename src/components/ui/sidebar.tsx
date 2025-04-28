@@ -4,7 +4,7 @@ import styled from "styled-components";
 
 export function SidebarComponent() {
   const { role } = useAuth();
-  const isAdmin = role === "admin"; // Check if user is admin based on the stored role
+  const isAdmin = role === "admin";
 
   return (
     <Sidebar>
@@ -38,13 +38,14 @@ export function SidebarComponent() {
 
 // Styled Components (unchanged)
 const Sidebar = styled.aside`
-  height: 100%;
-  width: 220px;
+  height: auto;
+  width: auto;
 
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+  text-align: left;
   padding: 2rem 1rem;
   border-right: 1px solid var(--accent);
 
