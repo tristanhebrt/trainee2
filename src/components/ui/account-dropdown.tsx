@@ -1,8 +1,8 @@
 import { useState } from "react";
 import styled from "styled-components";
-import { useAuth } from "../lib/hooks/use-auth"; // Assuming this is your useAuth hook
+import { useAuth } from "../../lib/hooks/use-auth";
 import { FiChevronDown, FiHome, FiPackage, FiLogOut } from "react-icons/fi";
-import { signOut } from "../lib/firebase"; // Your existing signOut function
+import { signOut } from "../../lib/firebase";
 import { useNavigate } from "react-router-dom";
 
 export function AccountDropdownComponent() {

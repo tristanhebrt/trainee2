@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"; // Import Router and Routes
-import { LandingPageComponent } from "../components/landing-page";
-import { DashboardComponent } from "../components/dashboard";
+import { LandingPageComponent } from "../components/landing/landing-page";
+import { DashboardComponent } from "../components/dash/dashboard";
 
 function App() {
   return (

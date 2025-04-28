@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import styled from "styled-components";
-import { HeaderComponent } from "./ui/header";
-import { FooterComponent } from "./ui/footer";
-import { SignInButton } from "./ui/sign-in-button";
-import { signInWithGoogle } from "../lib/firebase/auth";
-import { useAuth } from "../lib/hooks/use-auth"; 
-import { useToast } from "../lib/hooks/use-toast"; 
+import { HeaderComponent } from "../ui/header";
+import { FooterComponent } from "../ui/footer";
+import { SignInButton } from "./sign-in-button";
+import { signInWithGoogle } from "../../lib/firebase/auth";
+import { useAuth } from "../../lib/hooks/use-auth"; 
+import { useToast } from "../../lib/hooks/use-toast"; 
 
 export function LandingPageComponent() {
     const { user, loading } = useAuth();

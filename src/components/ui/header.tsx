@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { AccountDropdownComponent } from '../account-dropdown';
+import { AccountDropdownComponent } from './account-dropdown';
 
 export function HeaderComponent() {
     return (
