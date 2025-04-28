@@ -1,14 +1,11 @@
 import styled from 'styled-components';
+import { AccountDropdownComponent } from '../account-dropdown';
 
 export function HeaderComponent() {
     return (
         <Header>
             <h1>Trainee</h1>
-            <nav>
-                <ul>
-                    <li><a href="/account">Account</a></li>
-                </ul>
-            </nav>
+            <AccountDropdownComponent/>
         </Header>
     )
 }
