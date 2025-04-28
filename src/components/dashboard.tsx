@@ -1,13 +1,15 @@
-import { useState } from "react"; // ← Add this at the top
+import { useState } from "react";
 import styled from "styled-components";
 import { HeaderComponent } from "./ui/header";
 import { SidebarComponent } from "./ui/sidebar";
 import { ImportPackagesSection } from "./ui/import-packages-section";
 import { MyPackagesSection } from "./ui/my-packages-section";
+import { SearchBarComponent } from "./ui/search-bar";
+import { RefreshButtonComponent } from "./ui/refresh-button";
 
 export const DashboardComponent = () => {
     const [activeTab, setActiveTab] = useState("my-packages"); // ← state for active section
-
+    
     return (
         <>
             <PageContainer>
@@ -18,19 +20,21 @@ export const DashboardComponent = () => {
                         <Head>
                             <h1>Dashboard</h1>
                             <p>View and manage your imported packages</p>
+                            <SearchBarComponent/>                         
                             <ButtonGroup>
-                                <button
+                                <TabButton
                                     className={activeTab === "my-packages" ? "active" : ""}
                                     onClick={() => setActiveTab("my-packages")}
                                 >
                                     My Packages
-                                </button>
-                                <button
+                                </TabButton>
+                                <TabButton
                                     className={activeTab === "import-packages" ? "active" : ""}
                                     onClick={() => setActiveTab("import-packages")}
                                 >
                                     Import Packages
-                                </button>
+                                </TabButton>
+                                <RefreshButtonComponent/>
                             </ButtonGroup>
                         </Head>
 
@@ -111,30 +115,33 @@ const Head = styled.header`
     }
 
 `
-
 const ButtonGroup = styled.div`
-    margin-top: 1rem;
-    display: flex;
-    gap: 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+`;
 
-    button {
-        padding: 0.5rem 1rem;
-        border: none;
-        border-radius: 3px;
-        background-color: transparent;
-        color: var(--secondary-text);
-        cursor: pointer;
-        font-size: 0.75rem;
-        font-weight: 600;
-        transition: background-color 0.3s;
+const TabButton = styled.button`
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--secondary-text);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.3s;
 
-        &:hover {
-            background-color: var(--accent-hover);
-        }
-    }
+  &:hover {
+    background-color: var(--accent-hover);
+  }
 
-    button.active {
-        background-color: var(--solid-background);
-        color: var(--primary-text);
-    }
+  &.active {
+    background-color: var(--solid-background);
+    color: var(--primary-text);
+  }
 `;
