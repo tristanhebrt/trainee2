@@ -2,7 +2,6 @@ import { useState } from "react";
 import styled from "styled-components";
 import { HeaderComponent } from "../ui/header";
 import { SidebarComponent } from "../ui/sidebar";
-import { RefreshButtonComponent } from "../ui/refresh-button";
 import { CreatePackageSection } from "./create-package-section";
 import { ManageUsersSection } from "./manage-users-section";
 
@@ -32,7 +31,6 @@ export const AdminPageComponent = () => {
                                 >
                                     User Permissions
                                 </TabButton>
-                                <RefreshButtonComponent/>
                             </ButtonGroup>
                         </Head>
                         {activeTab === "create-package" && (

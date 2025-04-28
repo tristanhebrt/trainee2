@@ -1,219 +1,297 @@
 import { useState } from "react";
 import styled from "styled-components";
+import { createPackage } from '../../lib/firebase';
+import { Item } from '../../lib/firebase';
 
 export function ManualCreationSection() {
-    const [basicInfo, setBasicInfo] = useState({
-        name: "",
-        description: "",
-        code: "",
-    });
+  const [basicInfo, setBasicInfo] = useState({
+    name: "",
+    description: "",
+    code: "",
+    isPublic: false,
+  });
 
-    const [items, setItems] = useState({
-        cocktails: [] as Item[],
-        beers: [] as Item[],
-        foods: [] as Item[],
-        wines: [] as Item[],
-    });
+  const [items, setItems] = useState({
+    cocktails: [] as Item[],
+    beers: [] as Item[],
+    foods: [] as Item[],
+    wines: [] as Item[],
+  });
 
-    const [isBasicInfoComplete, setIsBasicInfoComplete] = useState(false);
-    const [addingSection, setAddingSection] = useState<null | keyof typeof items>(null);
-    const [newItem, setNewItem] = useState({ name: "", description: "", details: "" });
+  const [isBasicInfoComplete, setIsBasicInfoComplete] = useState(false);
+  const [addingSection, setAddingSection] = useState<null | keyof typeof items>(null);
+  const [newItem, setNewItem] = useState({ name: "", description: "", details: "" });
 
-    const handleBasicInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { id, value } = e.target;
-        const updatedInfo = { ...basicInfo, [id]: value };
-        setBasicInfo(updatedInfo);
-    
-        const { name, description, code } = updatedInfo;
-        setIsBasicInfoComplete(Boolean(name.trim() && description.trim() && code.trim()));
-    };
+  const [submissionStatus, setSubmissionStatus] = useState<"success" | "failure" | null>(null); // To track submission status
 
-    function openAddItem(section: keyof typeof items) {
-        setAddingSection(section);
-        setNewItem({ name: "", description: "", details: "" });
+  const handleBasicInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    const updatedInfo = { ...basicInfo, [id]: value };
+    setBasicInfo(updatedInfo);
+
+    const { name, description, code } = updatedInfo;
+    setIsBasicInfoComplete(Boolean(name.trim() && description.trim() && code.trim()));
+  };
+
+  const handlePublicPrivateChange = () => {
+    setBasicInfo(prev => ({ ...prev, isPublic: !prev.isPublic }));
+  };
+
+  function openAddItem(section: keyof typeof items) {
+    setAddingSection(section);
+    setNewItem({ name: "", description: "", details: "" });
+  }
+
+  function saveNewItem() {
+    if (!newItem.name.trim()) {
+      alert("Item must have a name.");
+      return;
+    }
+    if (!addingSection) return;
+
+    setItems(prev => ({
+      ...prev,
+      [addingSection]: [...prev[addingSection], newItem],
+    }));
+
+    setAddingSection(null);
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!isBasicInfoComplete) {
+      alert("Please complete Basic Info first.");
+      return;
     }
 
-    function saveNewItem() {
-        if (!newItem.name.trim()) {
-            alert("Item must have a name.");
-            return;
-        }
-        if (!addingSection) return;
-
-        setItems(prev => ({
-            ...prev,
-            [addingSection]: [...prev[addingSection], newItem],
-        }));
-
-        setAddingSection(null);
+    const hasAtLeastOneItem = Object.values(items).some(section => section.length > 0);
+    if (!hasAtLeastOneItem) {
+      alert("Please add at least one item before submitting.");
+      return;
     }
 
-    function handleSubmit(e: React.FormEvent) {
-        e.preventDefault();
-        if (!isBasicInfoComplete) {
-            alert("Please complete Basic Info first.");
-            return;
-        }
+    try {
+      // Assuming you have the userId available in your app (replace with actual user ID)
+      const userId = "userId"; // Replace with actual user ID logic
 
-        const hasAtLeastOneItem = Object.values(items).some(section => section.length > 0);
-        if (!hasAtLeastOneItem) {
-            alert("Please add at least one item before submitting.");
-            return;
-        }
+      const packageId = await createPackage(basicInfo, items, userId); // Pass data to the function
+      console.log('Package created with ID:', packageId);
 
-        const payload = {
-            ...basicInfo,
-            items,
-        };
+      // Set success message
+      setSubmissionStatus("success");
 
-        console.log("Submitting package:", payload);
-        // Send to firestore
+      // Reset form after submission
+      setBasicInfo({ name: "", description: "", code: "", isPublic: false });
+      setItems({ cocktails: [], beers: [], foods: [], wines: [] });
+      setIsBasicInfoComplete(false);
+    } catch (error) {
+      console.error('Error creating package:', error);
+      // Set failure message
+      setSubmissionStatus("failure");
     }
+  }
 
-    return (
-        <SectionContainer>
-            <FormContainer onSubmit={handleSubmit}>
-                <SectionTitle>Basic Info</SectionTitle>
-                <FormField>
-                    <label htmlFor="name">Package Name:</label>
-                    <input
-                        type="text"
-                        id="name"
-                        placeholder="Enter package name"
-                        value={basicInfo.name}
-                        onChange={handleBasicInfoChange}
-                    />
-                </FormField>
-                <FormField>
-                    <label htmlFor="description">Description:</label>
-                    <textarea
-                        id="description"
-                        placeholder="Enter package description"
-                        value={basicInfo.description}
-                        onChange={handleBasicInfoChange}
-                    />
-                </FormField>
-                <FormField>
-                    <label htmlFor="code">Package Code:</label>
-                    <input
-                        type="text"
-                        id="code"
-                        placeholder="Enter package code"
-                        value={basicInfo.code}
-                        onChange={handleBasicInfoChange}
-                    />
-                </FormField>
+  return (
+    <SectionContainer>
+      <FormContainer onSubmit={handleSubmit}>
+        <SectionTitle>Basic Info</SectionTitle>
+        <FormField>
+          <label htmlFor="name">Package Name:</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter package name"
+            value={basicInfo.name}
+            onChange={handleBasicInfoChange}
+          />
+        </FormField>
+        <FormField>
+          <label htmlFor="description">Description:</label>
+          <textarea
+            id="description"
+            placeholder="Enter package description"
+            value={basicInfo.description}
+            onChange={handleBasicInfoChange}
+          />
+        </FormField>
+        <FormField>
+          <label htmlFor="code">Package Code:</label>
+          <input
+            type="text"
+            id="code"
+            placeholder="Enter package code"
+            value={basicInfo.code}
+            onChange={handleBasicInfoChange}
+          />
+        </FormField>
 
-                {isBasicInfoComplete && (
-                    <>
-                        <Divider />
-                        <SectionTitle>Cocktails</SectionTitle>
-                        <ItemList>
-                            {items.cocktails.map((item, idx) => (
-                                <Item key={idx}>
-                                    {item.name} - {item.description}
-                                </Item>
-                            ))}
-                        </ItemList>
-                        <AddItemButton type="button" onClick={() => openAddItem('cocktails')}>
-                            Add Cocktail
-                        </AddItemButton>
+        <FormField>
+          <ToggleWrapper>
+            <ToggleButton
+              type="button"
+              isOn={basicInfo.isPublic}
+              onClick={handlePublicPrivateChange}
+            />
+            <ToggleLabel>{basicInfo.isPublic ? "Public" : "Private"}</ToggleLabel>
+          </ToggleWrapper>
+        </FormField>
 
-                        <Divider />
-                        <SectionTitle>Beers</SectionTitle>
-                        <ItemList>
-                            {items.beers.map((item, idx) => (
-                                <Item key={idx}>
-                                    {item.name} - {item.description}
-                                </Item>
-                            ))}
-                        </ItemList>
-                        <AddItemButton type="button" onClick={() => openAddItem('beers')}>
-                            Add Beer
-                        </AddItemButton>
+        {isBasicInfoComplete && (
+          <>
+            <Divider />
+            <SectionTitle>Cocktails</SectionTitle>
+            <ItemList>
+              {items.cocktails.map((item, idx) => (
+                <Items key={idx}>
+                  {item.name} - {item.description}
+                </Items>
+              ))}
+            </ItemList>
+            <AddItemButton type="button" onClick={() => openAddItem('cocktails')}>
+              Add Cocktail
+            </AddItemButton>
 
-                        <Divider />
-                        <SectionTitle>Foods</SectionTitle>
-                        <ItemList>
-                            {items.foods.map((item, idx) => (
-                                <Item key={idx}>
-                                    {item.name} - {item.description}
-                                </Item>
-                            ))}
-                        </ItemList>
-                        <AddItemButton type="button" onClick={() => openAddItem('foods')}>
-                            Add Food
-                        </AddItemButton>
+            <Divider />
+            <SectionTitle>Beers</SectionTitle>
+            <ItemList>
+              {items.beers.map((item, idx) => (
+                <Items key={idx}>
+                  {item.name} - {item.description}
+                </Items>
+              ))}
+            </ItemList>
+            <AddItemButton type="button" onClick={() => openAddItem('beers')}>
+              Add Beer
+            </AddItemButton>
 
-                        <Divider />
-                        <SectionTitle>Wines</SectionTitle>
-                        <ItemList>
-                            {items.wines.map((item, idx) => (
-                                <Item key={idx}>
-                                    {item.name} - {item.description}
-                                </Item>
-                            ))}
-                        </ItemList>
-                        <AddItemButton type="button" onClick={() => openAddItem('wines')}>
-                            Add Wine
-                        </AddItemButton>
-                    </>
-                )}
+            <Divider />
+            <SectionTitle>Foods</SectionTitle>
+            <ItemList>
+              {items.foods.map((item, idx) => (
+                <Items key={idx}>
+                  {item.name} - {item.description}
+                </Items>
+              ))}
+            </ItemList>
+            <AddItemButton type="button" onClick={() => openAddItem('foods')}>
+              Add Food
+            </AddItemButton>
 
-                <Divider />
-                <SubmitButton type="submit">Confirm Package</SubmitButton>
-            </FormContainer>
+            <Divider />
+            <SectionTitle>Wines</SectionTitle>
+            <ItemList>
+              {items.wines.map((item, idx) => (
+                <Items key={idx}>
+                  {item.name} - {item.description}
+                </Items>
+              ))}
+            </ItemList>
+            <AddItemButton type="button" onClick={() => openAddItem('wines')}>
+              Add Wine
+            </AddItemButton>
+          </>
+        )}
 
-            {addingSection && (
-                <PopupContainer>
-                    <PopupContent>
-                        <h3>Add {addingSection.slice(0, -1)}</h3>
-                        <FormField>
-                            <label>Name:</label>
-                            <input
-                                type="text"
-                                value={newItem.name}
-                                onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
-                            />
-                        </FormField>
-                        <FormField>
-                            <label>Description:</label>
-                            <textarea
-                                value={newItem.description}
-                                onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
-                            />
-                        </FormField>
-                        <FormField>
-                            <label>Additional Details:</label>
-                            <textarea
-                                value={newItem.details}
-                                onChange={(e) => setNewItem({ ...newItem, details: e.target.value })}
-                            />
-                        </FormField>
-                        <PopupButtonRow>
-                            <AddItemButton type="button" onClick={saveNewItem}>
-                                Save
-                            </AddItemButton>
-                            <CancelButton type="button" onClick={() => setAddingSection(null)}>
-                                Cancel
-                            </CancelButton>
-                        </PopupButtonRow>
-                    </PopupContent>
-                </PopupContainer>
-            )}
-        </SectionContainer>
-    );
-}
+        <Divider />
+        <SubmitButton type="submit">Confirm Package</SubmitButton>
+      </FormContainer>
 
-// Types
-interface Item {
-    name: string;
-    description: string;
-    details: string;
+      {addingSection && (
+        <PopupContainer>
+          <PopupContent>
+            <h3>Add {addingSection.slice(0, -1)}</h3>
+            <FormField>
+              <label>Name:</label>
+              <input
+                type="text"
+                value={newItem.name}
+                onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
+              />
+            </FormField>
+            <FormField>
+              <label>Description:</label>
+              <textarea
+                value={newItem.description}
+                onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
+              />
+            </FormField>
+            <FormField>
+              <label>Additional Details:</label>
+              <textarea
+                value={newItem.details}
+                onChange={(e) => setNewItem({ ...newItem, details: e.target.value })}
+              />
+            </FormField>
+            <PopupButtonRow>
+              <AddItemButton type="button" onClick={saveNewItem}>
+                Save
+              </AddItemButton>
+              <CancelButton type="button" onClick={() => setAddingSection(null)}>
+                Cancel
+              </CancelButton>
+            </PopupButtonRow>
+          </PopupContent>
+        </PopupContainer>
+      )}
+
+      {/* Success or Failure Message */}
+      {submissionStatus && (
+        <SubmissionMessage status={submissionStatus}>
+          {submissionStatus === "success"
+            ? "Package created successfully!"
+            : "Failed to create package. Please try again."}
+        </SubmissionMessage>
+      )}
+    </SectionContainer>
+  );
 }
 
 // Styled Components
-const SectionContainer = styled.section`
+const ToggleWrapper = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+const ToggleButton = styled.button<{ isOn: boolean }>`
+  width: 50px;
+  height: 22px;
+  background-color: ${(props) => (props.isOn ? '#af4c4c' : '#ccc')};
+  border: none;
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: ${(props) => (props.isOn ? '30px' : '4px')};
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-text);
+    border-radius: 50%;
+    transition: left 0.3s ease;
+  }
+`;
+
+const ToggleLabel = styled.span`
+  margin-left: 10px;
+  font-size: 16px;
+  color: var(--accent);
+`;
+
+const SubmissionMessage = styled.div<{ status: "success" | "failure" }>`
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: ${({ status }) => (status === "success" ? "green" : "red")};
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+`;
+
+  const SectionContainer = styled.section`
     width: 100%;
     height: auto;
     display: flex;
@@ -226,17 +304,19 @@ const SectionContainer = styled.section`
     background-color: var(--solid-background);
     color: var(--primary-text);
     position: relative;
-`;
+  `;
 
 const FormContainer = styled.form`
-    width: auto;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    margin: 1rem;
-    border-radius: 10px;
-    background-color: var(--solid-background);
+  width: 100%;
+  max-width: 600px; /* Adjust the max-width for a better layout */
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 1rem auto; /* Center form horizontally */
+  border-radius: 10px;
+  background-color: var(--solid-background);
 `;
+
 
 const SectionTitle = styled.h2`
     font-size: 1.2rem;
@@ -319,7 +399,7 @@ const ItemList = styled.ul`
     margin: 0;
 `;
 
-const Item = styled.li`
+const Items = styled.li`
     margin-bottom: 0.5rem;
 `;
 
@@ -340,6 +420,8 @@ const PopupContent = styled.div`
     padding: 2rem;
     border-radius: 10px;
     width: 300px;
+    display: flex;
+    flex-direction: column;
 `;
 
 const PopupButtonRow = styled.div`
@@ -347,3 +429,4 @@ const PopupButtonRow = styled.div`
     justify-content: space-between;
     margin-top: 1rem;
 `;
+

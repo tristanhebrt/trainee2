@@ -1,4 +1,5 @@
-import { db } from "./config"
+import { db } from "./config";
+import { v4 as uuidv4 } from 'uuid';
 import {
   collection,
   doc,
@@ -12,16 +13,17 @@ import {
   where,
   orderBy,
   serverTimestamp,
+  Timestamp,
   arrayUnion,
-  arrayRemove,
-  type Timestamp,
-} from "firebase/firestore"
-import type { User } from "firebase/auth"
+  arrayRemove
+} from "firebase/firestore";
+import { Package, Item } from './types'; // Ensure you have the correct types for Package and ListItem
+import type { User } from "firebase/auth";
 
 // User Management
 export const createUserIfNotExists = async (user: User) => {
-  const userRef = doc(db, "users", user.uid)
-  const userSnap = await getDoc(userRef)
+  const userRef = doc(db, "users", user.uid);
+  const userSnap = await getDoc(userRef);
 
   if (!userSnap.exists()) {
     await setDoc(userRef, {
@@ -30,46 +32,88 @@ export const createUserIfNotExists = async (user: User) => {
       displayName: user.displayName,
       photoURL: user.photoURL,
       role: "user", // Default role
-      createdAt: serverTimestamp(),
+      createdAt: serverTimestamp(), // This is valid and Firestore will handle it as a timestamp
       importedPackages: [],
-    })
+    });
   }
-}
+};
 
 export const getUserRole = async (userId: string) => {
-  const userRef = doc(db, "users", userId)
-  const userSnap = await getDoc(userRef)
+  const userRef = doc(db, "users", userId);
+  const userSnap = await getDoc(userRef);
 
   if (userSnap.exists()) {
-    return userSnap.data().role || "user"
+    return userSnap.data().role || "user";
   }
 
-  return "user" // Default role
-}
+  return "user"; // Default role
+};
 
 export const getAllUsers = async () => {
-  const usersRef = collection(db, "users")
-  const usersSnap = await getDocs(usersRef)
+  const usersRef = collection(db, "users");
+  const usersSnap = await getDocs(usersRef);
 
   return usersSnap.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
-  }))
-}
+  }));
+};
 
 // Update user role
 export async function updateUserRole(userId: string, role: string) {
   try {
-    const userRef = doc(db, "users", userId)
+    const userRef = doc(db, "users", userId);
 
     await updateDoc(userRef, {
       role,
-    })
+    });
 
-    return true
+    return true;
   } catch (error) {
-    console.error("Error updating user role:", error)
-    throw error
+    console.error("Error updating user role:", error);
+    throw error;
   }
 }
 
+// Function to add a new package to Firestore
+export const createPackage = async (
+  basicInfo: { name: string; description: string; code: string },
+  items: { cocktails: Item[]; beers: Item[]; foods: Item[]; wines: Item[] },
+  userId: string
+): Promise<string> => {
+  try {
+    // Generate a new ID using uuidv4
+    const newId = uuidv4();
+
+    // Prepare the package payload
+    const payload: Package = {
+      id: newId, // Set the ID to the generated UUID
+      name: basicInfo.name,
+      description: basicInfo.description,
+      code: basicInfo.code,
+      isPublic: true, // Set based on your logic
+      createdAt: serverTimestamp() as Timestamp, // Firestore will handle the timestamp
+      createdBy: userId, // Using the actual user ID
+      lists: {
+        cocktails: items.cocktails,
+        beers: items.beers,
+        foods: items.foods,
+        wines: items.wines,
+      },
+    };
+
+    // Reference to Firestore "packages" collection
+    const packagesRef = collection(db, "packages");
+    // Create the new document with the generated ID
+    const docRef = doc(packagesRef, newId);
+
+    // Save the package to Firestore
+    await setDoc(docRef, payload);
+
+    console.log("Package created with ID:", newId);
+    return newId; // Return the generated package ID
+  } catch (error) {
+    console.error("Error creating package:", error);
+    throw error; // Handle errors if necessary
+  }
+};
