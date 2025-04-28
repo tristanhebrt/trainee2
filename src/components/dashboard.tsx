@@ -2,10 +2,10 @@ import { useState } from "react";
 import styled from "styled-components";
 import { HeaderComponent } from "./ui/header";
 import { SidebarComponent } from "./ui/sidebar";
-import { ImportPackagesSection } from "./ui/import-packages-section";
-import { MyPackagesSection } from "./ui/my-packages-section";
-import { SearchBarComponent } from "./ui/search-bar";
-import { RefreshButtonComponent } from "./ui/refresh-button";
+import { ImportPackagesSection } from "./ui/dashboard/import-packages-section";
+import { MyPackagesSection } from "./ui/dashboard/my-packages-section";
+import { SearchBarComponent } from "./ui/dashboard/search-bar";
+import { RefreshButtonComponent } from "./ui/dashboard/refresh-button";
 
 export const DashboardComponent = () => {
     const [activeTab, setActiveTab] = useState("my-packages"); // ← state for active section

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { PackageCard } from "../ui/package-card";
+import { PackageCard } from "./package-card";
 
 export function MyPackagesSection() {
     return (
