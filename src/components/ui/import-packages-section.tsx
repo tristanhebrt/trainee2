@@ -46,7 +46,7 @@ const ImportCard = styled.div`
     color: var(--primary-text);
 
     h1 {
-        font-size: 1.5rem;
+        font-size: 1.5em;
         color: var(--primary-text);
     }
 

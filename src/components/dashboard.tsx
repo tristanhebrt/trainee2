@@ -87,10 +87,6 @@ const MainContent = styled.main`
     padding: 0 1.5rem 0 1.5rem;
 
     background-color: var(--background);
-
-    h1 {
-        font-size: 3rem;
-    }
 `
 
 const Head = styled.header`

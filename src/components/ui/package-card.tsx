@@ -58,4 +58,9 @@ const CardContainer = styled.div`
             background-color: var(--accent-hover);
         }
     }
+
+    /* WIDE CARD ON SMALL SCREENS */
+    @media (max-width: 768px) {
+        width: 100%;
+    }
 `;

@@ -6,17 +6,20 @@ export function MyPackagesSection() {
         <MyPackages>
             <PackageCard />
             <PackageCard />
+            <PackageCard />
+            <PackageCard />
         </MyPackages>
     )
 }
 
 // Styled Components
 const MyPackages = styled.section`
-    width: 100%;
+    max-width: 100%;
     height: auto;
     
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: flex-start;
     align-items: flex-start;
     text-align: left;
