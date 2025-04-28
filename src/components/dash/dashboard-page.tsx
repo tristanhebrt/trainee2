@@ -7,7 +7,7 @@ import { RefreshButtonComponent } from "../ui/refresh-button";
 import { ImportPackagesSection } from "./import-packages-section";
 import { MyPackagesSection } from "./my-packages-section";
 
-export const DashboardComponent = () => {
+export const DashboardPageComponent = () => {
     const [activeTab, setActiveTab] = useState("my-packages"); // ← state for active section
     
     return (

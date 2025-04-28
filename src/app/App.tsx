@@ -1,13 +1,15 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom"; // Import Router and Routes
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { LandingPageComponent } from "../components/landing/landing-page";
-import { DashboardComponent } from "../components/dash/dashboard";
+import { DashboardPageComponent } from "../components/dash/dashboard-page";
+import { AdminPageComponent } from "../components/admin/admin-page";
 
 function App() {
   return (
-    <Router>  {/* Wrap your app with BrowserRouter */}
-      <Routes>  {/* Define the routes */}
-        <Route path="/" element={<LandingPageComponent />} />  {/* Route for Landing Page */}
-        <Route path="/dashboard" element={<DashboardComponent />} />  {/* Route for Dashboard Page */}
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPageComponent />} />
+        <Route path="/dashboard" element={<DashboardPageComponent />} />
+        <Route path="/admin-page" element={<AdminPageComponent />} />
         <Route path="*" element={<LandingPageComponent />} />      
       </Routes>
     </Router>
