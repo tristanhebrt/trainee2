@@ -24,19 +24,23 @@ export function AccountDropdownComponent() {
 
       {open && (
         <DropdownMenu>
-        <MenuItem href="/dashboard">
-          <FiHome />
-          <span>Dashboard</span>
-        </MenuItem>
-        <MenuItem href="/account">
-          <FiPackage />
-          <span>Packages</span>
-        </MenuItem>
-        <MenuItem as="button" onClick={handleLogout}>
-  <FiLogOut />
-  <span>Logout</span>
-</MenuItem>
-      </DropdownMenu>
+          <NameContainer>{user?.displayName}</NameContainer>
+          <EmailContainer>{user?.email}</EmailContainer>
+          <Divider/>
+          <MenuItem href="/dashboard">
+            <FiHome />
+            <span>Dashboard</span>
+          </MenuItem>
+          <MenuItem href="/account">
+            <FiPackage />
+            <span>Packages</span>
+          </MenuItem>
+          <Divider/>
+          <MenuItem as="button" onClick={handleLogout}>
+          <FiLogOut />
+          <span>Logout</span>
+          </MenuItem>
+        </DropdownMenu>
       )}
     </DropdownContainer>
   );
@@ -85,13 +89,27 @@ const DropdownMenu = styled.div`
   z-index: 999;
 `;
 
+const NameContainer = styled.h2`
+  font-size: 0.8rem;
+  color: var(--primary-text);
+  padding: 0.5rem 0.5rem 0 0.5rem;
+`
+
+const EmailContainer = styled.h3`
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--secondary-text);
+  padding: 0 0.5rem 0.5rem 0.5rem;
+`
+
 const MenuItem = styled.a`
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 10px 15px;
+  padding: 0.5rem;
   text-decoration: none;
   color: var(--text-color);
+  font-size: 0.8rem;
   font-weight: 500;
   font-family: inherit; /* <- ADD this */
   background: none;
@@ -101,7 +119,7 @@ const MenuItem = styled.a`
   text-align: left;
 
   svg {
-    font-size: 1.2rem;
+    font-size: 0.8rem;
   }
 
   span {
@@ -111,4 +129,9 @@ const MenuItem = styled.a`
   &:hover {
     background: var(--hover-background);
   }
+`;
+
+const Divider = styled.hr`
+    border: 0;
+    border-top: 1px solid var(--accent);
 `;
