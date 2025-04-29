@@ -25,7 +25,10 @@
     --dark-background: #3d2020f3;
     --solid-background: #270d0d;
     --accent: #5e3b3b;
+    --accent-highlight: #885757;
     --accent-hover: #412929;
+    --success-color: #8aac80;
+    --error-color: #5c5c5c;
 
     --primary-text: #ffffff;
     --secondary-text: #ffffff6c;

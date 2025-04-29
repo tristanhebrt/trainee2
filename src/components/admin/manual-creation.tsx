@@ -74,7 +74,7 @@ export function ManualCreationSection() {
       // Assuming you have the userId available in your app (replace with actual user ID)
       const userId = "userId"; // Replace with actual user ID logic
 
-      const packageId = await createPackage(basicInfo, items, userId); // Pass data to the function
+      const packageId = await createPackage(basicInfo, items, userId, basicInfo.isPublic); // Pass data to the function
       console.log('Package created with ID:', packageId);
 
       // Set success message
@@ -255,7 +255,7 @@ const ToggleWrapper = styled.div`
 const ToggleButton = styled.button<{ isOn: boolean }>`
   width: 50px;
   height: 22px;
-  background-color: ${(props) => (props.isOn ? '#af4c4c' : '#ccc')};
+  background-color: ${(props) => (props.isOn ? 'var(--accent-highlight)' : 'var(--error-color)')};
   border: none;
   border-radius: 30px;
   position: relative;
@@ -291,7 +291,7 @@ const SubmissionMessage = styled.div<{ status: "success" | "failure" }>`
   font-size: 1rem;
 `;
 
-  const SectionContainer = styled.section`
+const SectionContainer = styled.section`
     width: 100%;
     height: auto;
     display: flex;
@@ -299,12 +299,13 @@ const SubmissionMessage = styled.div<{ status: "success" | "failure" }>`
     align-items: left;
     text-align: left;
     margin: 0 1rem 1rem 1rem;
+    padding: 1rem;
     border: 1px solid var(--accent);
     border-radius: 10px;
     background-color: var(--solid-background);
     color: var(--primary-text);
     position: relative;
-  `;
+`;
 
 const FormContainer = styled.form`
   width: 100%;
@@ -346,12 +347,13 @@ const FormField = styled.div`
 `;
 
 const SubmitButton = styled.button`
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1.5rem;
     border: none;
     border-radius: 5px;
     background-color: var(--accent);
-    color: var(--solid-background);
     font-size: 1rem;
+    color: var(--primary-text);
+    font-weight: bold;
     cursor: pointer;
     margin-top: 1rem;
     transition: background-color 0.2s;
