@@ -46,7 +46,7 @@ const Sidebar = styled.aside`
   justify-content: flex-start;
   align-items: center;
   text-align: left;
-  padding: 2rem 1rem;
+  padding: 0.5rem 1rem;
   border-right: 1px solid var(--accent);
 
   background-color: var(--solid-background);
@@ -62,27 +62,25 @@ const Sidebar = styled.aside`
   }
 
   li {
-    margin-bottom: 1.5rem;
 
     a {
       display: flex;
       align-items: center;
       text-decoration: none;
       color: var(--text-color);
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 500;
       gap: 0.75rem;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      transition: background-color 0.2s, color 0.2s;
+      padding: 0.5rem;
+      border-radius: 3px;
+      transition: color 0.2s;
 
       &:hover {
-        background-color: var(--hover-background);
         color: var(--accent);
       }
 
       svg {
-        font-size: 1.25rem;
+        font-size: 1rem;
       }
 
       span {
