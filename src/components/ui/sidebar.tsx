@@ -17,7 +17,7 @@ export function SidebarComponent() {
             </a>
           </li>
           <li>
-            <a href="/dashboard-page">
+            <a href="/packages-page">
               <FiPackage />
               <span>Packages</span>
             </a>

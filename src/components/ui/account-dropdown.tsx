@@ -27,11 +27,11 @@ export function AccountDropdownComponent() {
           <NameContainer>{user?.displayName}</NameContainer>
           <EmailContainer>{user?.email}</EmailContainer>
           <Divider/>
-          <MenuItem href="/dashboard">
+          <MenuItem href="/dashboard-page">
             <FiHome />
             <span>Dashboard</span>
           </MenuItem>
-          <MenuItem href="/account">
+          <MenuItem href="/packages-page">
             <FiPackage />
             <span>Packages</span>
           </MenuItem>

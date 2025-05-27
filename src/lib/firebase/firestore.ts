@@ -49,16 +49,6 @@ export const getUserRole = async (userId: string) => {
   return "user"; // Default role
 };
 
-export const getAllUsers = async () => {
-  const usersRef = collection(db, "users");
-  const usersSnap = await getDocs(usersRef);
-
-  return usersSnap.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
-};
-
 // Update user role
 export async function updateUserRole(userId: string, role: string) {
   try {
@@ -71,6 +61,74 @@ export async function updateUserRole(userId: string, role: string) {
     return true;
   } catch (error) {
     console.error("Error updating user role:", error);
+    throw error;
+  }
+}
+
+export const getAllUsers = async () => {
+  const usersRef = collection(db, "users");
+  const usersSnap = await getDocs(usersRef);
+
+  return usersSnap.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
+};
+
+
+// Import Package
+// Get an array of all existing packages
+export const getAllPackages = async () => {
+  const packagesRef = collection(db, "packages");
+  const packagesSnap = await getDocs(packagesRef);
+
+  return packagesSnap.docs.map(doc => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      name: data.name,
+      description: data.description,
+    };
+  });
+};
+
+// Get user's imported packages
+export const getUserImportedPackages = async (userId: string) => {
+  const userRef = doc(db, "users", userId);
+  const userSnap = await getDoc(userRef);
+
+  if (userSnap.exists()) {
+    return userSnap.data().importedPackages || [];
+  }
+
+  return []; // Default to empty array
+};
+
+// Update user's imported packages (append a package)
+export async function updateUserImportedPackages(userId: string, packageId: string) {
+  try {
+    const userRef = doc(db, "users", userId);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      console.warn("User document does not exist.");
+      return false;
+    }
+
+    const data = userSnap.data();
+    const currentPackages: string[] = data.importedPackages || [];
+
+    if (!currentPackages.includes(packageId)) {
+      const updatedPackages = [...currentPackages, packageId];
+
+      await updateDoc(userRef, {
+        importedPackages: updatedPackages,
+      });
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error updating user imports:", error);
     throw error;
   }
 }
