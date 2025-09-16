@@ -128,57 +128,57 @@ const AllPackages = styled.section`
 `;
 
 const CardContainer = styled.div`
-  width: auto;
-  height: auto;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  text-align: left;
-
-  margin: 1rem;
-  border-radius: 10px;
-  border: 1px solid var(--accent);
-
-  background-color: var(--solid-background);
-  padding: 1rem 2rem;
-  color: var(--primary-text);
-
-  h2 {
-    font-size: 1.5rem;
+    width: 15rem;
+    height: 12rem;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    text-align: left;
+    
+    margin: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--accent);
+    
+    background-color: var(--solid-background);
+    padding: 1rem; 
     color: var(--primary-text);
-  }
 
-  p {
-    font-size: 1rem;
-    color: var(--secondary-text);
-  }
-
-  button {
-    width: auto;
-    padding: 0.5rem 1rem;
-    margin-top: 1rem;
-    border: none;
-    border-radius: 3px;
-    background-color: var(--accent);
-    color: var(--solid-background);
-    font-size: 0.75rem;
-    font-weight: 300;
-    cursor: pointer;
-    transition: background-color 0.3s;
-
-    &:hover {
-      background-color: var(--accent-hover);
+    h2 {
+        font-size: 1.5rem;
+        color: var(--primary-text);
     }
 
-    &:disabled {
-      background-color: gray;
-      cursor: not-allowed;
+    p {
+        font-size: 0.8rem;
+        color: var(--secondary-text);
     }
-  }
 
-  @media (max-width: 768px) {
-    width: 100%;
-  }
+    button {
+        width: 100%;
+        padding: 0.5rem;
+        border: none;
+        border-radius: 5px;
+        background-color: var(--accent-highlight);
+        color: var(--solid-background);
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+
+        &:hover {
+            background-color: var(--accent-hover);
+        }
+
+        &:disabled {
+        background-color: gray;
+        cursor: not-allowed;
+    }
+    }
+
+    /* WIDE CARD ON SMALL SCREENS */
+    @media (max-width: 768px) {
+        width: 100%;
+    }
 `;

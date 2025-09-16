@@ -83,7 +83,7 @@ const DropdownMenu = styled.div`
   width: auto;
   background: var(--solid-background);
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 5px;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   z-index: 999;
