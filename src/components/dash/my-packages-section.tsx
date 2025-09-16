@@ -71,7 +71,7 @@ export function MyPackagesSection() {
 
 // Styled Components
 const MyPackages = styled.section`
-  max-width: 100%;
+  width: 100%;
   height: auto;
 
   display: flex;

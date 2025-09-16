@@ -114,7 +114,7 @@ function ImportPackageCard({
 
 // Styled Components
 const AllPackages = styled.section`
-  max-width: 100%;
+  width: 100%;
   height: auto;
 
   display: flex;
