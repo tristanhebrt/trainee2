@@ -39,14 +39,14 @@ export function SidebarComponent() {
 // Styled Components (unchanged)
 const Sidebar = styled.aside`
   height: auto;
-  width: auto;
+  min-width: 15rem;
 
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   text-align: left;
-  padding: 0.5rem 1rem;
+  padding: 1rem;
   border-right: 1px solid var(--accent);
 
   background-color: var(--solid-background);
@@ -68,11 +68,10 @@ const Sidebar = styled.aside`
       align-items: center;
       text-decoration: none;
       color: var(--text-color);
-      font-size: 1rem;
-      font-weight: 500;
-      gap: 0.75rem;
-      padding: 0.5rem;
-      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      gap: 1rem;
+      padding: 0.75rem;
       transition: color 0.2s;
 
       &:hover {
