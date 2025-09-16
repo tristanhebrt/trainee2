@@ -88,6 +88,7 @@ export const getAllPackages = async () => {
       id: doc.id,
       name: data.name,
       description: data.description,
+      code: data.code,
     };
   });
 };

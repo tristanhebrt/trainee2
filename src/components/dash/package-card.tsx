@@ -2,12 +2,12 @@ import styled from 'styled-components';
 
 export function PackageCard({
     name = "Unknown Package",
-    updated = "0.0.1",
+    description = "Unknown Description",
 }) {
     return (
         <CardContainer>
             <h2>{name}</h2>
-            <p>Package code: {updated}</p>
+            <p>{description}</p>
             <button>View Package</button>
         </CardContainer>
     );
